@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narrative Dialogue System v1.0.0 — Practical Handbook &amp; Reference</title>
+  <meta name="description" content="Practical walkthrough handbook, C# recipes, and searchable 21-component reference for Narrative Dialogue System v1.0.0 (Unity 6000.0+ Built-in, URP, HDRP).">
+  <style>:root {
+  --bg: #0f1115;
+  --bg-elev: #15181e;
+  --surface: #181c24;
+  --surface-2: #1f242e;
+  --border: #2a303c;
+  --text: #e6e9ef;
+  --muted: #98a2b3;
+  --accent: #5fa8ff;
+  --emerald: #38c98a;
+  --amber: #e2b14a;
+  --code-bg: #11141a;
+  --svg-band-1: #141820;
+  --svg-band-core: #11211c;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Roboto, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+[data-theme="light"] {
+  --bg: #f6f7f9;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #d0d7de;
+  --text: #1b222c;
+  --muted: #52606d;
+  --accent: #1d63b8;
+  --emerald: #0e7a4e;
+  --amber: #9b6a08;
+  --code-bg: #f0f3f7;
+  --svg-band-1: #f0f3f8;
+  --svg-band-core: #e7f4ee;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 14.5px; }
+body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.58; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 4px; border: 1px solid var(--border); color: var(--text); }
+pre { margin: 12px 0; background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 12px 14px; overflow-x: auto; position: relative; }
+pre code { background: none; border: none; padding: 0; font-size: 0.83em; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
+
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.89em; background: var(--surface); border: 1px solid var(--border); }
+th, td { text-align: left; padding: 6.5px 9px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); vertical-align: top; overflow-wrap: break-word; }
+th { background: var(--surface-2); font-size: 0.76em; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+tr:last-child td { border-bottom: none; }
+td code { font-size: 0.81em; padding: 0 3px; background: var(--surface-2); border: none; }
+
+.doc-chapter { padding: 30px 0 22px; border-bottom: 1px solid var(--border); scroll-margin-top: 72px; }
+.chapter-kicker { font-size: 0.72em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); margin-bottom: 4px; }
+h1 { font-size: 1.85em; margin: 0 0 8px; line-height: 1.2; letter-spacing: -0.015em; }
+h2 { font-size: 1.2em; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); scroll-margin-top: 72px; }
+h3 { font-size: 1.02em; margin: 0; }
+.lead { font-size: 1.02em; color: var(--muted); margin: 0 0 14px; }
+.step-list li { margin-bottom: 5px; }
+
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--emerald); padding: 10px 14px; margin: 12px 0; font-size: 0.91em; }
+.callout.amber { border-left-color: var(--amber); }
+
+.diagram-card { margin: 14px 0; padding: 12px; background: var(--surface); border: 1px solid var(--border); break-inside: avoid; }
+.diagram-card svg { width: 100%; height: auto; display: block; color: var(--muted); }
+.diagram-card figcaption { font-size: 0.78em; color: var(--muted); text-align: center; margin-top: 6px; }
+.svg-eyebrow { font-family: var(--font-sans); font-size: 9.5px; font-weight: 700; letter-spacing: 0.09em; fill: var(--muted); }
+.svg-box-txt { font-family: var(--font-sans); font-size: 12px; font-weight: 700; fill: var(--text); }
+.svg-sub { font-family: var(--font-sans); font-size: 10px; fill: var(--muted); }
+
+.ref-index-grid { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 20px; }
+.ref-idx-pill { font-family: var(--font-mono); font-size: 0.75em; padding: 3px 7px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.ref-idx-pill:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.ref-group-heading { display: flex; align-items: center; gap: 8px; background: var(--surface-2); padding: 6px 10px; border: 1px solid var(--border); border-bottom: 2px solid var(--emerald); margin-top: 18px; }
+.grp-count { font-size: 0.72em; color: var(--muted); font-weight: 600; }
+
+.comp-card { background: var(--surface); border: 1px solid var(--border); padding: 11px 14px; margin: 8px 0; scroll-margin-top: 72px; }
+.comp-card.flash-target { outline: 2px solid var(--emerald); background: var(--svg-band-core); transition: background 0.6s ease; }
+.comp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.comp-title-row { display: flex; align-items: center; gap: 6px; }
+.comp-title-row h3 { font-family: var(--font-mono); font-size: 1.0em; color: var(--text); }
+.permalink { color: var(--muted); font-weight: 700; opacity: 0.45; }
+.comp-card:hover .permalink { opacity: 1; color: var(--accent); }
+.comp-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge { font-size: 0.64em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+.badge-core { color: var(--emerald); border-color: var(--emerald); }
+.badge-save { color: var(--amber); border-color: var(--amber); }
+.badge-order { color: var(--accent); border-color: var(--accent); }
+.comp-summary { margin: 0 0 5px; font-size: 0.91em; }
+.comp-meta { font-size: 0.76em; color: var(--muted); line-height: 1.45; }
+.field-drawer { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 6px; }
+.field-drawer summary { cursor: pointer; font-size: 0.8em; font-weight: 600; color: var(--accent); user-select: none; }
+.field-drawer summary:hover { text-decoration: underline; }
+.drawer-body { margin-top: 6px; }
+.comp-table { table-layout: fixed; font-size: 0.82em; }
+.comp-table th:nth-child(1) { width: 26%; }
+.comp-table th:nth-child(2) { width: 24%; }
+.comp-table th:nth-child(3) { width: 16%; }
+.comp-table th:nth-child(4) { width: 34%; }
+.comp-api { margin-top: 8px; }
+.comp-api-lbl { font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--emerald); margin-bottom: 4px; }
+.api-list { margin: 0; padding-left: 18px; font-size: 0.8em; font-family: var(--font-mono); color: var(--text); }
+.api-list li { margin: 2px 0; }
+
+.topbar { position: sticky; top: 0; z-index: 40; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 18px; background: var(--bg-elev); border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 0.98em; color: var(--text); white-space: nowrap; }
+.brand-dot { width: 10px; height: 10px; background: var(--emerald); display: inline-block; }
+.brand-ver { font-family: var(--font-mono); font-size: 0.75em; color: var(--muted); border: 1px solid var(--border); padding: 1px 6px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.search-trigger { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 5px 11px; font-size: 0.86em; cursor: pointer; min-width: 220px; justify-content: space-between; }
+.search-trigger:hover { border-color: var(--accent); color: var(--text); }
+.kbd { font-family: var(--font-mono); font-size: 0.76em; padding: 1px 5px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+.icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 5px 10px; font-size: 0.84em; cursor: pointer; display: inline-flex; align-items: center; }
+.icon-btn:hover { border-color: var(--accent); text-decoration: none; }
+.layout { display: grid; grid-template-columns: 270px minmax(0,1fr); max-width: 1460px; margin: 0 auto; }
+.sidebar { position: sticky; top: 54px; height: calc(100vh - 54px); overflow-y: auto; border-right: 1px solid var(--border); background: var(--bg-elev); padding: 12px 10px 40px; }
+.side-filter { width: 100%; padding: 6px 9px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 0.84em; outline: none; }
+.side-filter:focus { border-color: var(--accent); }
+.nav-group { margin-bottom: 10px; }
+.nav-group-title { font-size: 0.72em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 5px 7px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.nav-group-title:hover { color: var(--text); }
+.nav-cnt { font-family: var(--font-mono); font-size: 0.9em; color: var(--emerald); }
+.nav-group-items { padding: 3px 0; }
+.nav-group.collapsed .nav-group-items { display: none; }
+.nav-link { display: block; padding: 3px 8px; font-size: 0.83em; color: var(--muted); border-left: 2px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-link:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.nav-link.active { color: var(--text); border-left-color: var(--emerald); background: var(--surface-2); font-weight: 600; }
+.content { padding: 8px 40px 80px; min-width: 0; max-width: 1040px; }
+.copy-btn { position: absolute; top: 8px; right: 8px; font-size: 0.72em; padding: 2px 7px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+.copy-btn:hover { color: var(--text); border-color: var(--accent); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding-top: 9vh; }
+.modal-backdrop.open { display: flex; }
+.modal { width: min(680px, 92vw); background: var(--bg-elev); border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.45); overflow: hidden; }
+.modal-input { width: 100%; padding: 14px 16px; border: none; border-bottom: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.02em; outline: none; }
+.modal-results { max-height: 55vh; overflow-y: auto; }
+.sr-item { display: block; padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--text); }
+.sr-item:hover, .sr-item.active { background: var(--surface-2); text-decoration: none; }
+.sr-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sr-title { font-family: var(--font-mono); font-weight: 700; font-size: 0.92em; color: var(--accent); }
+.sr-meta { font-size: 0.74em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.sr-sum { font-size: 0.82em; color: var(--muted); margin-top: 2px; }
+.sr-empty { padding: 24px; text-align: center; color: var(--muted); font-size: 0.9em; }
+.doc-footer { padding: 28px 0; font-size: 0.82em; color: var(--muted); border-top: 1px solid var(--border); margin-top: 32px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; position: fixed; inset: 54px auto 0 0; width: 270px; z-index: 35; }
+  .sidebar.mobile-open { display: block; }
+  .content { padding: 8px 18px 60px; }
+  .search-trigger { min-width: 120px; }
+}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="icon-btn" id="menuToggle" type="button" aria-label="Toggle Menu">&#9776;</button>
+      <a class="brand" href="#ch-quickstart"><span class="brand-dot"></span>Narrative Dialogue System Docs <span class="brand-ver">v1.0.0</span></a>
+    </div>
+    <div class="top-actions">
+      <button class="search-trigger" id="searchOpen" type="button"><span>Search walkthroughs, components…</span><span class="kbd">Ctrl+K</span></button>
+      <a class="icon-btn" href="https://discord.gg/VwVH6k9wnN" target="_blank" rel="noopener">Discord</a>
+      <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark / Light Theme">Theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <input id="sideFilter" class="side-filter" type="search" placeholder="Filter sidebar…" aria-label="Filter sidebar">
+
+      <div class="nav-group">
+        <div class="nav-group-title">Handbook <span class="nav-cnt">8</span></div>
+        <div class="nav-group-items">
+          <a class="nav-link" href="#ch-quickstart">1. Overview &amp; Quick Start</a>
+          <a class="nav-link" href="#ch-architecture">2. How It Works: Core &amp; Saves</a>
+          <a class="nav-link" href="#ch-dialogue">3. Walkthrough: Dialogue Studio</a>
+          <a class="nav-link" href="#ch-speakers-camera">4. Speakers, Camera &amp; Audio</a>
+          <a class="nav-link" href="#ch-triggers-events">5. Triggers, Events &amp; Objects</a>
+          <a class="nav-link" href="#ch-ui-input">6. UI View, Typewriter &amp; Input</a>
+          <a class="nav-link" href="#ch-tools-api">7. Editor Tools &amp; C# Recipes</a>
+          <a class="nav-link" href="#ch-demo-faq">8. Sample Scene &amp; FAQ</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Reference <span class="nav-cnt">21</span></div>
+        <div class="nav-group-items">
+          <a class="nav-link" href="#ch-reference">Component Cheat Sheet (21)</a>
+        </div>
+      </div>
+
+      <div class="nav-group"><div class="nav-group-title">Core <span class="nav-cnt">2</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-bootstrap">DialogueBootstrap</a>
+        <a class="nav-link" href="#dialogue-variable-database">DialogueVariableDatabase</a>
+      </div></div>
+
+      <div class="nav-group"><div class="nav-group-title">Dialogue <span class="nav-cnt">4</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-playback-manager">DialoguePlaybackManager</a>
+        <a class="nav-link" href="#dialogue-graph">DialogueGraph</a>
+        <a class="nav-link" href="#dialogue-node-asset">DialogueNodeAsset</a>
+        <a class="nav-link" href="#dialogue-event-pool">DialogueEventPool</a>
+      </div></div>
+
+      <div class="nav-group"><div class="nav-group-title">Speakers <span class="nav-cnt">3</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-speaker-registry">DialogueSpeakerRegistry</a>
+        <a class="nav-link" href="#dialogue-speaker">DialogueSpeaker</a>
+        <a class="nav-link" href="#dialogue-speaker-profile">DialogueSpeakerProfile</a>
+      </div></div>
+
+      <div class="nav-group"><div class="nav-group-title">Camera &amp; Audio <span class="nav-cnt">2</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-camera-controller">DialogueCameraController</a>
+        <a class="nav-link" href="#dialogue-audio-player">DialogueAudioPlayer</a>
+      </div></div>
+
+      <div class="nav-group"><div class="nav-group-title">Triggers &amp; Events <span class="nav-cnt">5</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-event-listener">DialogueEventListener</a>
+        <a class="nav-link" href="#dialogue-single-event-trigger">DialogueSingleEventTrigger</a>
+        <a class="nav-link" href="#dialogue-conditional-object">DialogueConditionalObject</a>
+        <a class="nav-link" href="#dialogue-talk-interactable">DialogueTalkInteractable</a>
+        <a class="nav-link" href="#dialogue-zone-trigger">DialogueZoneTrigger</a>
+      </div></div>
+
+      <div class="nav-group"><div class="nav-group-title">UI &amp; Input <span class="nav-cnt">5</span></div><div class="nav-group-items">
+        <a class="nav-link" href="#dialogue-ui-view">DialogueUIView</a>
+        <a class="nav-link" href="#dialogue-typewriter">DialogueTypewriter</a>
+        <a class="nav-link" href="#dialogue-choice-hover-effect">DialogueChoiceHoverEffect</a>
+        <a class="nav-link" href="#dialogue-name-input">DialogueNameInput</a>
+        <a class="nav-link" href="#dialogue-input-skip-bridge">DialogueInputSkipBridge</a>
+      </div></div>
+    </aside>
+
+    <main class="content">
+      <!-- CHAPTER 1 -->
+      <section class="doc-chapter" id="ch-quickstart">
+        <div class="chapter-kicker">Chapter 01</div>
+        <h1>Overview, Requirements &amp; 5-Minute Quick Start</h1>
+        <p class="lead"><strong>Narrative Dialogue System v1.0.0</strong> is a lightweight, standalone, render-pipeline-agnostic branching dialogue framework for Unity 6000.0 LTS+ — featuring visual graph authoring, typed variables, Event Pool dropdowns, dynamic <code>{tags}</code>, smooth &amp; SnapTurn camera focus, self-contained 2D audio, rich-text-safe typewriter reveal, and atomic JSON saves.</p>
+
+        <h2>Requirements &amp; Packages</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Requirement</th><th>Package / Setting</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Unity</strong></td><td><code>6000.0 LTS</code> or newer (Domain Reload Disabled supported)</td><td>Required</td></tr>
+              <tr><td><strong>Render Pipeline</strong></td><td>Built-in, URP, or HDRP (zero SRP compile dependencies)</td><td>All Supported</td></tr>
+              <tr><td><strong>UI &amp; Text</strong></td><td><code>com.unity.ugui</code> (import TMP Essential Resources)</td><td>Required</td></tr>
+              <tr><td><strong>Active Input</strong></td><td>Legacy Input Manager, New Input System, or Both</td><td>All Supported</td></tr>
+              <tr><td><strong>Input System</strong></td><td><code>com.unity.inputsystem</code> — unlocks <code>DialogueInputSkipBridge</code> via <code>NDS_INPUT_SYSTEM</code></td><td>Optional</td></tr>
+              <tr><td><strong>Scene Tags</strong></td><td>Built-in tags <code>Player</code> (player root) and <code>MainCamera</code> (active camera)</td><td>Recommended</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4-Step Setup &amp; Onboarding Wizard</h2>
+        <p>On first import, <strong>Dialogue Setup</strong> opens automatically once (or open <code>Tools › Narrative Dialogue › Setup &amp; Onboarding</code>).</p>
+        <ol class="step-list">
+          <li><strong>1. Project Check:</strong> Verifies Unity 6000.0+, TMP Essential Resources (includes a 1-click importer that auto-detects completion), Input Handling, Render Pipeline, and the <code>Player</code> tag.</li>
+          <li><strong>2. Base Folders &amp; Naming:</strong> Choose your root folder (default <code>Assets/DialogueData</code>), subfolders (<code>Graphs</code>, <code>Speakers</code>, <code>Databases</code>), and an optional asset prefix.</li>
+          <li><strong>3. Databases &amp; Starters:</strong> Create and link your <code>DialogueVariableDatabase</code> and <code>DialogueEventPool</code>, plus optional starter speaker profiles and a 2-node branching starter graph.</li>
+          <li><strong>4. Scene &amp; Launch:</strong> Click <strong>Run Full Setup</strong> (or spawn the Dialogue System Rig, UI Canvas, and auto-wire references individually), then click <strong>Finish Setup</strong>.</li>
+        </ol>
+
+        <h2>Your First Branching Conversation (5 Minutes)</h2>
+        <ol class="step-list">
+          <li>Run <strong>Run Full Setup</strong> in <strong>Setup &amp; Onboarding</strong> (or drag <code>Prefabs/DialogueSystemRig.prefab</code> and <code>Prefabs/DialogueCanvas.prefab</code> into your scene).</li>
+          <li>Open <code>Tools › Narrative Dialogue › Dialogue Studio</code> and create a <code>DialogueGraph</code> (or open the generated starter graph).</li>
+          <li>Select the <strong>Events</strong> tab to add event IDs like <code>GreetedGuide</code>, and the <strong>Variables</strong> tab to declare typed variables (e.g. <code>playerName</code>, <code>trust</code>).</li>
+          <li>Create two <code>DialogueNodeAsset</code> nodes, wire <code>Start → Node 1 → Node 2 → End</code>, assign Event Pool dropdowns and <code>{playerName|Traveler}</code> tags, then press <strong>Ctrl+S</strong>.</li>
+          <li>Attach a <code>DialogueTalkInteractable</code> or <code>DialogueZoneTrigger</code> referencing your graph, press <strong>Play</strong>, and trigger it!</li>
+        </ol>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="doc-chapter" id="ch-architecture">
+        <div class="chapter-kicker">Chapter 02</div>
+        <h1>How It Works: Core Architecture &amp; Atomic Saves</h1>
+        <p class="lead">All runtime systems communicate through a single static facade — <code>DialogueSystem</code> — backed by a scene-surviving <code>DialogueContext</code> holding working memory (<code>DialogueSystem.State</code>), a depth-guarded event bus (<code>DialogueSystem.Events</code>), and registered custom save modules (<code>IDialogueSaveSection</code>).</p>
+
+        <figure class="diagram-card">
+          <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture data flow diagram">
+            <rect x="8" y="8" width="804" height="66" fill="var(--svg-band-1)" stroke="var(--border)"/>
+            <text x="20" y="25" class="svg-eyebrow">SCRIPTABLEOBJECT AUTHORING ASSETS</text>
+            <rect x="20" y="34" width="150" height="30" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="95" y="53" text-anchor="middle" class="svg-box-txt">DialogueVariableDB</text>
+            <rect x="182" y="34" width="144" height="30" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="254" y="53" text-anchor="middle" class="svg-box-txt">DialogueEventPool</text>
+            <rect x="338" y="34" width="144" height="30" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="410" y="53" text-anchor="middle" class="svg-box-txt">DialogueGraph</text>
+            <rect x="494" y="34" width="144" height="30" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="566" y="53" text-anchor="middle" class="svg-box-txt">DialogueNodeAsset</text>
+            <rect x="650" y="34" width="150" height="30" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="725" y="53" text-anchor="middle" class="svg-box-txt">SpeakerProfile</text>
+
+            <line x1="410" y1="74" x2="410" y2="96" stroke="var(--emerald)" stroke-width="2"/>
+            <polygon points="405,92 415,92 410,99" fill="var(--emerald)"/>
+
+            <rect x="8" y="100" width="804" height="66" fill="var(--svg-band-core)" stroke="var(--emerald)"/>
+            <text x="20" y="117" class="svg-eyebrow">CORE HUB (SCENE-PERSISTENT &bull; ZERO UI OR SRP DEPENDENCIES)</text>
+            <rect x="20" y="126" width="186" height="30" fill="var(--surface)" stroke="var(--emerald)"/>
+            <text x="113" y="145" text-anchor="middle" class="svg-box-txt">DialogueBootstrap [-1000]</text>
+            <rect x="218" y="126" width="186" height="30" fill="var(--surface)" stroke="var(--emerald)"/>
+            <text x="311" y="145" text-anchor="middle" class="svg-box-txt">DialogueState (Memory)</text>
+            <rect x="416" y="126" width="186" height="30" fill="var(--surface)" stroke="var(--emerald)"/>
+            <text x="509" y="145" text-anchor="middle" class="svg-box-txt">DialogueEventBus</text>
+            <rect x="614" y="126" width="186" height="30" fill="var(--surface)" stroke="var(--emerald)"/>
+            <text x="707" y="145" text-anchor="middle" class="svg-box-txt">DialogueSaveStore (.json)</text>
+
+            <line x1="410" y1="166" x2="410" y2="188" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="405,184 415,184 410,191" fill="var(--accent)"/>
+
+            <rect x="8" y="192" width="804" height="60" fill="var(--svg-band-1)" stroke="var(--border)"/>
+            <text x="20" y="209" class="svg-eyebrow">RUNTIME MANAGERS, TRIGGERS &amp; UI</text>
+            <rect x="20" y="216" width="146" height="28" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="93" y="234" text-anchor="middle" class="svg-box-txt">PlaybackManager</text>
+            <rect x="178" y="216" width="146" height="28" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="251" y="234" text-anchor="middle" class="svg-box-txt">SpeakerRegistry</text>
+            <rect x="336" y="216" width="146" height="28" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="409" y="234" text-anchor="middle" class="svg-box-txt">CameraController</text>
+            <rect x="494" y="216" width="146" height="28" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="567" y="234" text-anchor="middle" class="svg-box-txt">AudioPlayer</text>
+            <rect x="652" y="216" width="148" height="28" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="726" y="234" text-anchor="middle" class="svg-box-txt">UIView &amp; Triggers</text>
+          </svg>
+          <figcaption>Figure 1 — Data flow between ScriptableObject authoring assets, the Core memory/event/save hub, and modular runtime managers.</figcaption>
+        </figure>
+
+        <h2>Dynamic Text Tags</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tag Syntax</th><th>Resolves To</th></tr></thead>
+            <tbody>
+              <tr><td><code>{varName}</code> / <code>{varName|Fallback}</code></td><td>Typed variable value from <code>DialogueSystem.State</code> (uses inline fallback when unset or blank).</td></tr>
+              <tr><td><code>{char:id}</code></td><td>Resolved display name for speaker ID <code>id</code> (runtime override &gt; <code>DialogueSpeakerProfile.displayName</code>).</td></tr>
+              <tr><td><code>{speaker}</code> / <code>{talker}</code></td><td>Active node's resolved talker display name during playback.</td></tr>
+              <tr><td><code>{listener}</code> / <code>{talkingTo}</code></td><td>Active node's resolved listener display name during playback.</td></tr>
+              <tr><td><code>{{</code> / <code>}}</code></td><td>Escaped literal curly braces (e.g. <code>{{ok}}</code> renders <code>{ok}</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Atomic JSON Saves &amp; Backup Recovery</h2>
+        <figure class="diagram-card">
+          <svg viewBox="0 0 820 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atomic save pipeline diagram">
+            <rect x="16" y="24" width="142" height="44" fill="var(--surface-2)" stroke="var(--emerald)"/>
+            <text x="87" y="45" text-anchor="middle" class="svg-box-txt">DialogueState</text>
+            <text x="87" y="59" text-anchor="middle" class="svg-sub">Vars &bull; Names &bull; Seen</text>
+
+            <line x1="158" y1="46" x2="184" y2="46" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="180,41 180,51 187,46" fill="var(--accent)"/>
+
+            <rect x="188" y="24" width="148" height="44" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="262" y="45" text-anchor="middle" class="svg-box-txt">IDialogueSaveSection</text>
+            <text x="262" y="59" text-anchor="middle" class="svg-sub">Custom JSON Modules</text>
+
+            <line x1="336" y1="46" x2="362" y2="46" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="358,41 358,51 365,46" fill="var(--accent)"/>
+
+            <rect x="366" y="24" width="128" height="44" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="430" y="45" text-anchor="middle" class="svg-box-txt">slot.json.tmp</text>
+            <text x="430" y="59" text-anchor="middle" class="svg-sub">Safe Write</text>
+
+            <line x1="494" y1="46" x2="520" y2="46" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="516,41 516,51 523,46" fill="var(--accent)"/>
+
+            <rect x="524" y="24" width="128" height="44" fill="var(--surface-2)" stroke="var(--amber)"/>
+            <text x="588" y="45" text-anchor="middle" class="svg-box-txt">Backup .bak</text>
+            <text x="588" y="59" text-anchor="middle" class="svg-sub">Previous Good Copy</text>
+
+            <line x1="652" y1="46" x2="678" y2="46" stroke="var(--emerald)" stroke-width="2"/>
+            <polygon points="674,41 674,51 681,46" fill="var(--emerald)"/>
+
+            <rect x="682" y="24" width="122" height="44" fill="var(--svg-band-core)" stroke="var(--emerald)"/>
+            <text x="743" y="45" text-anchor="middle" class="svg-box-txt">slot.json</text>
+            <text x="743" y="59" text-anchor="middle" class="svg-sub">Atomic Swap</text>
+
+            <text x="410" y="94" text-anchor="middle" class="svg-sub">Stored in Application.persistentDataPath/DialogueSaves &bull; Automatic .bak recovery on corrupt/missing JSON &bull; Transient ("Don't Save") vars omitted</text>
+          </svg>
+          <figcaption>Figure 2 — Atomic write-and-swap save pipeline inside <code>DialogueSaveStore</code>.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="doc-chapter" id="ch-dialogue">
+        <div class="chapter-kicker">Chapter 03</div>
+        <h1>Walkthrough: Dialogue Studio, Choices &amp; Queueing</h1>
+        <p class="lead">Open <code>Tools › Narrative Dialogue › Dialogue Studio</code> to author branching graphs visually in either <strong>Sidebar Mode</strong> or <strong>Inline Mode</strong>, with full Undo/Redo across graph structure and Inspector edits.</p>
+
+        <ul>
+          <li><strong>Event Pool Dropdowns:</strong> Every node's enter events, choice output events, and <code>DialogueEventListener</code> bindings pull directly from your linked <code>DialogueEventPool</code> (configured in Project Settings or overridden per graph).</li>
+          <li><strong>Tag Hint Row &amp; <code>Insert Tag ▾</code>:</strong> Located directly below Dialogue Line in Sidebar Mode, Inline Mode, and the <code>DialogueNodeAsset</code> Inspector — insert speaker tags, active conversation tokens (<code>{speaker}</code>, <code>{listener}</code>), or database variables with fallback templates in one click.</li>
+          <li><strong>Full Undo / Redo:</strong> <code>Ctrl+Z</code> / <code>Ctrl+Y</code> / <code>Ctrl+Shift+Z</code> tracks node drags, edge changes, choice add/remove, text edits, and external Inspector edits.</li>
+          <li><strong>Auto-Advance &amp; Timed Choices:</strong> Toggle <code>autoAdvance</code> for cinematic beats, or enable <code>isTimedChoice</code> with <code>choiceTimerDuration</code> and <code>timeoutChoiceIndex</code> to drive the filled countdown bar on <code>DialogueUIView</code>.</li>
+        </ul>
+
+        <figure class="diagram-card">
+          <svg viewBox="0 0 820 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Playback and FIFO queue lifecycle diagram">
+            <rect x="16" y="28" width="136" height="46" fill="var(--surface-2)" stroke="var(--emerald)"/>
+            <text x="84" y="49" text-anchor="middle" class="svg-box-txt">StartDialogue()</text>
+            <text x="84" y="64" text-anchor="middle" class="svg-sub">If busy: FIFO Queue (8)</text>
+
+            <line x1="152" y1="51" x2="178" y2="51" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="174,46 174,56 181,51" fill="var(--accent)"/>
+
+            <rect x="182" y="28" width="144" height="46" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="254" y="49" text-anchor="middle" class="svg-box-txt">On Node Enter</text>
+            <text x="254" y="64" text-anchor="middle" class="svg-sub">Effects &bull; Events &bull; Cam</text>
+
+            <line x1="326" y1="51" x2="352" y2="51" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="348,46 348,56 355,51" fill="var(--accent)"/>
+
+            <rect x="356" y="28" width="138" height="46" fill="var(--surface-2)" stroke="var(--border)"/>
+            <text x="425" y="49" text-anchor="middle" class="svg-box-txt">Typewriter &amp; Voice</text>
+            <text x="425" y="64" text-anchor="middle" class="svg-sub">Rich-Text Safe Reveal</text>
+
+            <line x1="494" y1="51" x2="520" y2="51" stroke="var(--accent)" stroke-width="2"/>
+            <polygon points="516,46 516,56 523,51" fill="var(--accent)"/>
+
+            <rect x="524" y="28" width="138" height="46" fill="var(--surface-2)" stroke="var(--amber)"/>
+            <text x="593" y="49" text-anchor="middle" class="svg-box-txt">Choices / Timer</text>
+            <text x="593" y="64" text-anchor="middle" class="svg-sub">Filtered by Conditions</text>
+
+            <line x1="662" y1="51" x2="688" y2="51" stroke="var(--emerald)" stroke-width="2"/>
+            <polygon points="684,46 684,56 691,51" fill="var(--emerald)"/>
+
+            <rect x="692" y="28" width="112" height="46" fill="var(--svg-band-core)" stroke="var(--emerald)"/>
+            <text x="748" y="49" text-anchor="middle" class="svg-box-txt">End &amp; Drain</text>
+            <text x="748" y="64" text-anchor="middle" class="svg-sub">Mark Seen &bull; Next</text>
+
+            <text x="410" y="100" text-anchor="middle" class="svg-sub">Duplicate graphs in the active queue are automatically suppressed &bull; All-gated choices safely fall back to output 0</text>
+          </svg>
+          <figcaption>Figure 3 — <code>DialoguePlaybackManager</code> execution lifecycle and FIFO queue.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="doc-chapter" id="ch-speakers-camera">
+        <div class="chapter-kicker">Chapter 04</div>
+        <h1>Walkthrough: Speakers, Camera Focus &amp; Audio</h1>
+        <p class="lead">Keep 2D/visual-novel speakers lightweight with <code>DialogueSpeakerProfile</code> assets, or drop <code>DialogueSpeaker</code> onto 3D NPCs for camera focus and optional Transform-based head look-at (no Animation Rigging required).</p>
+        <ul>
+          <li><strong><code>DialogueSpeakerRegistry</code>:</strong> Maps both offscreen <code>DialogueSpeakerProfile</code> assets and live scene <code>DialogueSpeaker</code> instances by <code>speakerId</code>.</li>
+          <li><strong><code>DialogueCameraController</code>:</strong> Supports <code>Smooth</code> focus, <code>SnapTurn</code> whip-pan with FOV punch and camera shake, smooth FOV zoom (<code>dialogueZoomFOV = 46°</code>), and reference-counted control locks (<code>AcquireControlLock</code>) with automatic dead-owner pruning.</li>
+          <li><strong><code>DialogueAudioPlayer</code>:</strong> Self-contained 2D voice line, typewriter blip loop, and one-shot SFX player with optional <code>AudioMixerGroup</code> routing and automatic pause sync via <code>DialogueSystem.OnPauseChanged</code>.</li>
+        </ul>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="doc-chapter" id="ch-triggers-events">
+        <div class="chapter-kicker">Chapter 05</div>
+        <h1>Walkthrough: Triggers, Events &amp; Conditional Objects</h1>
+        <ul>
+          <li><strong><code>DialogueTalkInteractable</code>:</strong> Decoupled interactable implementing <code>IDialogueInteractable</code>. Call <code>Interact()</code> from any raycast, prompt, or UI button — includes prerequisite <code>DialogueGate</code>, <code>lockedMessage</code> / <code>onLocked</code> callback, and one-shot persistence.</li>
+          <li><strong><code>DialogueZoneTrigger</code>:</strong> 3D trigger collider firing a <code>DialogueGraph</code> on enter, with optional gate, enter/exit outcomes, cooldown, and one-shot save tracking.</li>
+          <li><strong><code>DialogueEventListener</code>:</strong> Multi-event scene listener mapping Event IDs to conditions, variable effects, delays, one-shot save IDs, SFX, GameObject enable/disable lists, UnityEvents, and chained <code>raiseEventIDs</code> (depth-guarded at max 8 to prevent infinite loops).</li>
+          <li><strong><code>DialogueSingleEventTrigger</code>:</strong> Lightweight single-event alternative with gate, outcome, SFX, and <code>onTriggered</code> UnityEvent.</li>
+          <li><strong><code>DialogueConditionalObject</code>:</strong> Automatically toggles target GameObjects whenever a <code>DialogueConditionGroup</code> changes state.</li>
+        </ul>
+      </section>
+
+      <!-- CHAPTER 6 -->
+      <section class="doc-chapter" id="ch-ui-input">
+        <div class="chapter-kicker">Chapter 06</div>
+        <h1>Walkthrough: UI View, Typewriter &amp; Input</h1>
+        <ul>
+          <li><strong><code>DialogueUIView</code>:</strong> Wires your root panel, <code>DialogueTypewriter</code>, speaker label, optional portrait <code>Image</code>, filled timer bar, and choice buttons. Automatically re-initializes if a <code>DontDestroyOnLoad</code> playback manager binds a new scene's UI view.</li>
+          <li><strong><code>DialogueTypewriter</code>:</strong> Uses TMP <code>maxVisibleCharacters</code> + <code>ForceMeshUpdate</code> with a zero-allocation elapsed timer so rich-text tags (<code>&lt;b&gt;</code>, <code>&lt;color&gt;</code>) never break mid-type.</li>
+          <li><strong><code>DialogueChoiceHoverEffect</code>:</strong> Adds optional hover brackets (<code>&lt; &gt;</code>), color tint, and scale highlight on choice buttons.</li>
+          <li><strong><code>DialogueNameInput</code>:</strong> Connects a <code>TMP_InputField</code> to dynamic speaker naming and a string variable with whitespace trimming, length clamping, and fallback names.</li>
+          <li><strong><code>DialogueInputSkipBridge</code>:</strong> Optional Unity Input System component (compiled only when <code>com.unity.inputsystem</code> is installed via <code>NDS_INPUT_SYSTEM</code>) bridging any <code>InputActionReference</code> to <code>DialogueTypewriter.Skip()</code>.</li>
+        </ul>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section class="doc-chapter" id="ch-tools-api">
+        <div class="chapter-kicker">Chapter 07</div>
+        <h1>Editor Tools, Prefabs &amp; C# Recipes</h1>
+        <ul>
+          <li><strong><code>Tools › Narrative Dialogue › Setup &amp; Onboarding</code></strong> — Guided 4-step environment check, folder setup, database linking, and scene auto-wiring.</li>
+          <li><strong><code>Tools › Narrative Dialogue › Dialogue Studio</code></strong> — Visual graph editor with Graph / Sidebar / Inline modes, Event Pool dropdowns, tag insertion, and Undo/Redo.</li>
+          <li><strong><code>Tools › Narrative Dialogue › Validator</code></strong> — Full project &amp; scene scan catching broken links, duplicate Start/End nodes, undeclared variables, unknown speakers, and unwired components.</li>
+          <li><strong><code>Tools › Narrative Dialogue › Live State Viewer</code></strong> — Inspect and edit variables, speaker overrides, session events, and seen keys during Play Mode.</li>
+          <li><strong><code>Tools › Narrative Dialogue › Maintenance › Generate Default Prefabs</code></strong> — Creates <code>DialogueSystemRig</code>, <code>DialogueCanvas</code>, <code>DialogueTalkInteractable</code>, and <code>DialogueZoneTrigger</code> under <code>Assets/NarrativeDialogueSystem/Prefabs/</code>.</li>
+        </ul>
+
+        <h2>Connecting a Custom Player Controller</h2>
+<pre><code>using System;
+using AnniDev.NarrativeDialogue;
+using UnityEngine;
+
+public class MyPlayerIntegration : MonoBehaviour
+{
+    private void OnEnable()
+    {
+        var camCtrl = DialogueCameraController.Instance;
+        if (camCtrl == null) return;
+        camCtrl.OnControlStateChanged += HandleControlState;
+        camCtrl.OnSyncCameraRotation += HandleSyncCameraRotation;
+    }
+
+    private void OnDisable()
+    {
+        if (!DialogueCameraController.HasInstance) return;
+        var camCtrl = DialogueCameraController.Instance;
+        camCtrl.OnControlStateChanged -= HandleControlState;
+        camCtrl.OnSyncCameraRotation -= HandleSyncCameraRotation;
+    }
+
+    private void HandleControlState(bool canControl) { /* toggle movement &amp; look */ }
+    private void HandleSyncCameraRotation() { /* re-sync yaw/pitch from Camera */ }
+
+    public void LockDuringCutscene()
+    {
+        using (IDisposable token = DialogueCameraController.Instance?.AcquireControlLock(this))
+        {
+            // control stays locked until disposed
+        }
+    }
+}</code></pre>
+
+        <h2>Playing Graphs, Variables, Events &amp; Saves</h2>
+<pre><code>using AnniDev.NarrativeDialogue;
+using AnniDev.NarrativeDialogue.Core;
+
+// Start or FIFO-queue a dialogue graph
+DialoguePlaybackManager.Instance.StartDialogue(myGraph,
+    onStart: () => Debug.Log("Started"),
+    onEnd: () => Debug.Log("Finished"));
+
+// Variables, dynamic speaker overrides &amp; text tags
+DialogueSystem.State.SetInt("trust", 3);
+DialogueSystem.SetSpeakerName("guide", "Captain Aria");
+string text = DialogueSystem.ResolveText("Hello {playerName|Traveler} — {char:guide}");
+
+// Events &amp; Pause
+using var sub = DialogueSystem.Events.Subscribe("UnlockBeacon", () => Debug.Log("Unlocked!"));
+DialogueSystem.Raise("UnlockBeacon");
+DialogueSystem.SetPaused(true);
+
+// Atomic JSON saves (with automatic .bak recovery)
+DialogueSystem.SaveToSlot("slot_1", "Chapter 1");
+DialogueSystem.LoadFromSlot("slot_1");
+DialogueSystem.NewGame();</code></pre>
+      </section>
+
+      <!-- CHAPTER 8 -->
+      <section class="doc-chapter" id="ch-demo-faq">
+        <div class="chapter-kicker">Chapter 08</div>
+        <h1>Sample Scene &amp; Troubleshooting FAQ</h1>
+        <p class="lead">Open <code>Assets/NarrativeDialogueSystem/Demo/Scenes/DialogueSampleScene.unity</code> (or run <code>Tools › Narrative Dialogue › Samples › Create &amp; Open Sample Scene</code>) to explore every feature in a playable sandbox.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Control</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><code>WASD</code></td><td>Move player</td></tr>
+              <tr><td><strong>Mouse Move</strong></td><td>Look immediately (cursor locks on Play)</td></tr>
+              <tr><td><code>Tab</code> / <code>Esc</code></td><td>Unlock cursor to click HUD buttons &amp; Name Input</td></tr>
+              <tr><td><strong>Left-Click 3D View</strong></td><td>Re-lock cursor for mouse look (or hold <strong>Right Mouse</strong> while unlocked)</td></tr>
+              <tr><td><code>E</code> / <code>Space</code> / <code>P</code></td><td>Interact with NPCs / Skip typewriter / Pause &amp; Resume</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li><strong>Demo materials appear pink when switching render pipelines:</strong> Run <code>Tools › Narrative Dialogue › Samples › Sync Demo Materials to Active Pipeline</code> (also runs automatically on load and scene open).</li>
+          <li><strong>No text appears in Dialogue UI:</strong> Import TMP Essential Resources using the 1-click button inside <strong>Setup &amp; Onboarding</strong>.</li>
+          <li><strong>Can I delete <code>Demo/</code>?</strong> Yes — <code>Demo/</code> is isolated in its own `.asmdef` files and never referenced by Core, Runtime, Editor, or Tests.</li>
+          <li><strong>Can I disable Domain Reload?</strong> Yes — all static caches reset cleanly via <code>RuntimeInitializeOnLoadMethod(SubsystemRegistration)</code>.</li>
+          <li><strong>How do I change Inspector <code>?</code> HelpURL links?</strong> Edit the single constant <code>DialogueSystem.DocsBaseUrl</code> in <code>Core/Runtime/DialogueSystem.cs</code>.</li>
+        </ul>
+      </section>
+
+      <!-- COMPONENT REFERENCE -->
+      <section class="doc-chapter" id="ch-reference">
+        <div class="chapter-kicker">Reference</div>
+        <h1>Component &amp; Asset Reference (21)</h1>
+        <p class="lead">Every user-facing component and ScriptableObject with an Inspector <code>?</code> HelpURL button. Click any drawer to inspect serialized fields and public API methods.</p>
+        <div class="ref-index-grid" id="refIndex"></div>
+        <div id="refCards"></div>
+      </section>
+
+      <footer class="doc-footer">
+        <strong>Narrative Dialogue System v1.0.0</strong> &bull; AnniDev &bull; Unity 6000.0 LTS+ (Built-in / URP / HDRP) &bull;
+        <a href="https://discord.gg/VwVH6k9wnN" target="_blank" rel="noopener">Discord Support</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Documentation Search">
+    <div class="modal">
+      <input id="searchInput" class="modal-input" type="search" placeholder="Search walkthroughs, 21 components, fields, APIs…" autocomplete="off">
+      <div id="searchResults" class="modal-results"></div>
+    </div>
+  </div>
+
+<script>(function(){
+  const COMPONENTS = [
+    { id:"dialogue-bootstrap", name:"DialogueBootstrap", group:"Core", kind:"MonoBehaviour", badges:["Core","Order -1000"], menu:"Narrative Dialogue/Core/Dialogue Bootstrap", source:"Core/Runtime/DialogueBootstrap.cs", summary:"Optional scene component running at execution order -1000. Hands the DialogueVariableDatabase to Core, sets DialogueDebug.MinLogLevel, and optionally starts a fresh state when no save restore is pending.", fields:[["variableDatabase","DialogueVariableDatabase","null","Declares typed variables, defaults, and clamp ranges."],["newGameOnAwake","bool","false","Wipes dialogue state on Awake when no save restore is pending."],["logLevel","DialogueLogLevel","Warnings","Minimum log verbosity emitted by DialogueDebug."]], api:[] },
+    { id:"dialogue-variable-database", name:"DialogueVariableDatabase", group:"Core", kind:"ScriptableObject", badges:["Core","Save"], menu:"Narrative Dialogue/Core/Variable Database", source:"Core/Runtime/DialogueVariableDatabase.cs", summary:"ScriptableObject declaring typed dialogue variables (Bool, Int, Float, String), descriptions, defaults, clamp ranges, and transient (Don't Save) flags.", fields:[["variables","List<DialogueVariableDefinition>","empty","List of declared variable definitions."]], api:["TryGetDefinition(string, out DialogueVariableDefinition)","RebuildLookup()","Validate(List<string>)"] },
+
+    { id:"dialogue-playback-manager", name:"DialoguePlaybackManager", group:"Dialogue", kind:"Singleton", badges:["Singleton","Core"], menu:"Narrative Dialogue/Dialogue Manager", source:"Runtime/Dialogue/DialoguePlaybackManager.cs", summary:"Plays DialogueGraph assets with FIFO queueing, duplicate suppression, condition-filtered choices, timed choices, auto-advance, voice clips/blips, portraits, camera focus, and multi-scene DialogueUIView re-binding.", fields:[["uiView","DialogueUIView","null","Active UI view driven during playback (auto-found in Play Mode)."],["manageCursor","bool","true","Shows cursor on choices and restores on end."],["lockCursorOnEnd","bool","true","Locks cursor when dialogue ends if manageCursor is true."],["useCameraFocus","bool","true","Triggers DialogueCameraController focus & SnapTurn."],["lockPlayerControl","bool","true","Acquires a ref-counted control lock during playback."],["isBusy","bool","false","True while a dialogue graph is actively playing."]], api:["StartDialogue(DialogueGraph, Action, Action)","ForceStop(bool markSeen)","RestartActiveDialogue()","SelectActiveChoice(int)","SetUIView(DialogueUIView)","SetSpeakerName(string, string)","ClearSpeakerName(string)","RefreshActiveSpeakerDisplayName()"] },
+    { id:"dialogue-graph", name:"DialogueGraph", group:"Dialogue", kind:"ScriptableObject", badges:["ScriptableObject"], menu:"Narrative Dialogue/Dialogue Graph", source:"Runtime/Dialogue/DialogueGraph.cs", summary:"ScriptableObject container holding a dialogue node graph (Start, Dialogue, End) and an optional graph-scoped DialogueEventPool.", fields:[["eventPool","DialogueEventPool","null","Optional event pool scoped to this graph."],["nodes","List<DialogueGraphNodeData>","empty","Serialized graph nodes, positions, and edge GUIDs."]], api:[] },
+    { id:"dialogue-node-asset", name:"DialogueNodeAsset", group:"Dialogue", kind:"ScriptableObject", badges:["ScriptableObject"], menu:"Narrative Dialogue/Dialogue Node", source:"Runtime/Dialogue/DialogueNodeAsset.cs", summary:"Single dialogue node asset storing speaker metadata, line text, voice clip, camera turn feel, enter events/effects, branching choices, and OnDialogueEnd UnityEvent.", fields:[["talk","string","\"\"","Dialogue line text (supports dynamic {tags})."],["talker / talkingTo","string","\"\"","Speaker IDs for the active talker and listener."],["speakerOverride","string","\"\"","Optional override display name (supports {tags})."],["autoAdvance / autoAdvanceDelay","bool / float","false / 2s","Automatically advances after delay without choices."],["isTimedChoice / choiceTimerDuration","bool / float","false / 5s","Counts down choice timer and picks timeoutChoiceIndex."],["voiceClip / stopVoiceOnAdvance","AudioClip / bool","null / true","Optional full voice clip overriding speaker blip."],["cameraTurnStyle","DialogueCameraTurnStyle","Smooth","Smooth, SnapTurn (whip-pan + FOV punch + shake), or None."],["onDialogueEnterEventIDs / onEnterEffects","List","empty","Events & variable modifiers fired on node entry."],["choices","List<DialogueChoice>","empty","Branching player choice entries with conditions & effects."],["OnDialogueEnd","UnityEvent","new()","Invoked when this node finishes displaying."]], api:["ResolveSpeakerDisplayName(...)","ResolveDialogueText(...)","EndDialogue()"] },
+    { id:"dialogue-event-pool", name:"DialogueEventPool", group:"Dialogue", kind:"ScriptableObject", badges:["ScriptableObject"], menu:"Narrative Dialogue/Core/Event Pool", source:"Runtime/Dialogue/DialogueEventPool.cs", summary:"Central list of reusable Dialogue Event IDs powering dropdowns across Dialogue Studio, node inspectors, conditions, and DialogueEventListener.", fields:[["events","List<EventEntry>","empty","List of named event ID entries."]], api:["GetEventIDs()"] },
+
+    { id:"dialogue-speaker-registry", name:"DialogueSpeakerRegistry", group:"Speakers", kind:"Singleton", badges:["Singleton"], menu:"Narrative Dialogue/Speakers/Dialogue Speaker Registry", source:"Runtime/Speakers/DialogueSpeakerRegistry.cs", summary:"Singleton catalog resolving both offscreen/2D DialogueSpeakerProfile assets and live 3D DialogueSpeaker scene instances by speaker ID.", fields:[["speakerProfiles","List<DialogueSpeakerProfile>","empty","Catalog of offscreen / 2D / VN speaker profiles."]], api:["RebuildProfileLookup()","RegisterProfile(DialogueSpeakerProfile)","RegisterSpeaker(DialogueSpeaker)","UnregisterSpeaker(DialogueSpeaker)","GetSpeakerById(string)","GetProfileById(string)","GetRawDefaultDisplayName(string)","GetVoicePreset(string)","GetPortrait(string)","IsPlayerSpeaker(string)","ClearAllLookAts()"] },
+    { id:"dialogue-speaker", name:"DialogueSpeaker", group:"Speakers", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/Speakers/Dialogue Speaker", source:"Runtime/Speakers/DialogueSpeaker.cs", summary:"Optional 3D scene component linking a GameObject to a DialogueSpeakerProfile, providing a camera look target and optional lightweight Transform head look-at (no Animation Rigging required).", fields:[["profile","DialogueSpeakerProfile","null","Identity, display name, voice preset, and portrait."],["headLookPoint","Transform","null","Camera look target (defaults to this Transform)."],["enableHeadLookAt","bool","false","Rotates headBone smoothly toward speaking partner."],["headBone / headTurnSpeed","Transform / float","null / 6","Optional bone and turn speed."],["maxHeadYaw / maxHeadPitch","float","65 / 30","Clamp angles for head look-at rotation."]], api:["LookAt(Transform)","ClearLookAt()"] },
+    { id:"dialogue-speaker-profile", name:"DialogueSpeakerProfile", group:"Speakers", kind:"ScriptableObject", badges:["ScriptableObject"], menu:"Narrative Dialogue/Speaker Profile", source:"Runtime/Speakers/DialogueSpeakerProfile.cs", summary:"Lightweight speaker identity asset storing speakerId, displayName (supports {tags}), default voicePreset clip, optional portrait sprite, and isPlayer flag.", fields:[["speakerId","string","\"\"","Unique ID referenced by DialogueNodeAsset."],["displayName","string","\"\"","Display name template supporting dynamic tags."],["voicePreset","AudioClip","null","Optional default typewriter blip / loop clip."],["portrait","Sprite","null","Optional sprite displayed in DialogueUIView."],["isPlayer","bool","false","Marks player profile (excluded from NPC look-at)."]], api:[] },
+
+    { id:"dialogue-camera-controller", name:"DialogueCameraController", group:"Camera & Audio", kind:"Singleton", badges:["Singleton"], menu:"Narrative Dialogue/Camera/Dialogue Camera Controller", source:"Runtime/Camera/DialogueCameraController.cs", summary:"Lightweight camera focus, SnapTurn whip-pan with FOV punch and shake, FOV zoom, and reference-counted player control locks with dead-owner pruning and pause integration.", fields:[["playerRoot","Transform","auto","Player root Transform (auto-resolved by tag 'Player')."],["playerCamera","Camera","auto","Camera rotated/zoomed during dialogue (falls back to Camera.main)."],["playerHeadLookPoint","Transform","auto","Target NPCs look at when addressing the player."],["enableCameraFocus / enableFovZoom","bool","true / true","Toggle focus rotation and dialogue FOV zoom."],["dialogueZoomFOV","float","46","Target FOV while zoomed during dialogue."],["smoothLookDuration / fovZoomDuration","float","0.75 / 0.8","Tween durations in seconds."],["onPlayerControlStateChanged","UnityEvent<bool>","new()","Invoked when lock state flips."],["onSyncCameraRotation","UnityEvent","new()","Invoked after camera focus to sync controller yaw/pitch."]], api:["AcquireControlLock(object)","ReleaseControlLock(object)","FocusOnDialogue(...)","SmoothLookAt(Transform, float)","SnapLookAt(...)","StopCameraFocus()","SyncCameraRotation()","ReleaseAndSyncAfterDialogue(object)","ZoomCamera(...)","ZoomCameraWithPunch(...)","RestoreCameraZoom(...)"] },
+    { id:"dialogue-audio-player", name:"DialogueAudioPlayer", group:"Camera & Audio", kind:"Singleton", badges:["Singleton"], menu:"Narrative Dialogue/Audio/Dialogue Audio Player", source:"Runtime/Essentials/DialogueAudioPlayer.cs", summary:"Self-contained 2D audio player for dialogue voice lines, typewriter blip loops, camera snap-turn SFX, and dialogue event SFX with optional AudioMixerGroup routing and pause sync.", fields:[["voiceSource / blipSource / sfxSource","AudioSource","auto","Auto-created if left empty."],["voiceMixerGroup / sfxMixerGroup","AudioMixerGroup","null","Optional Unity AudioMixer routing."],["masterVolume / voiceVolume / sfxVolume","float","1 / 1 / 1","Runtime volume multipliers (0..1)."]], api:["PlayVoiceLine(AudioClip)","StopVoiceLine()","PlayBlipLoop(AudioClip)","StopBlipLoop()","PlayOneShotSfx(AudioClip)","PlaySfxSafe(Component, AudioClip)","GetOrCreateOwnedSource(...)"] },
+
+    { id:"dialogue-event-listener", name:"DialogueEventListener", group:"Triggers & Events", kind:"MonoBehaviour", badges:["MonoBehaviour","Save"], menu:"Narrative Dialogue/Events/Dialogue Event Listener (Multi-Event)", source:"Runtime/Triggers/DialogueEventListener.cs", summary:"Multi-event scene listener binding any number of Event IDs to conditions, variable effects, delays, persisted one-shot save tracking, SFX, GameObject toggles, depth-guarded chained events, and UnityEvents.", fields:[["eventPool","DialogueEventPool","null","Optional pool for Inspector dropdowns."],["eventBindings","List<DialogueEventBinding>","empty","Each binding has eventID, isOneShot, persistentId, delaySeconds, conditions, effects, raiseEventIDs, sfxClip, object toggles, and UnityEvent."]], api:["TriggerBinding(int, bool)","StopAllPendingBindings()"] },
+    { id:"dialogue-single-event-trigger", name:"DialogueSingleEventTrigger", group:"Triggers & Events", kind:"MonoBehaviour", badges:["MonoBehaviour","Save"], menu:"Narrative Dialogue/Events/Dialogue Single Event Trigger", source:"Runtime/Triggers/DialogueSingleEventTrigger.cs", summary:"Lightweight single-event listener reacting to one Event ID with a DialogueGate, DialogueOutcome, optional SFX, and onTriggered UnityEvent.", fields:[["listenForEventID","string","\"\"","Event ID subscribed in OnEnable."],["isOneShot","bool","true","Persists fired state in DialogueSystem.State."],["gate / outcome","DialogueGate / Outcome","new()","Condition gate and effects/events outcome."],["sfxClip","AudioClip","null","Optional one-shot SFX played via DialogueAudioPlayer."],["onTriggered","UnityEvent","new()","Invoked when the event fires and passes the gate."]], api:[] },
+    { id:"dialogue-conditional-object", name:"DialogueConditionalObject", group:"Triggers & Events", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/Events/Dialogue Conditional Object", source:"Runtime/Triggers/DialogueConditionalObject.cs", summary:"Automatically enables or disables target GameObjects whenever a DialogueConditionGroup becomes met or unmet.", fields:[["targetObjects","List<GameObject>","empty","Objects toggled when condition state changes."],["activeWhenMet","bool","true","Set false to invert visibility."],["conditions","DialogueConditionGroup","new()","Evaluated on enable, variable change, event, and reset."]], api:["Refresh()"] },
+    { id:"dialogue-talk-interactable", name:"DialogueTalkInteractable", group:"Triggers & Events", kind:"MonoBehaviour", badges:["MonoBehaviour","Save"], menu:"Narrative Dialogue/Triggers/Dialogue Talk Interactable", source:"Runtime/Triggers/DialogueTalkInteractable.cs", summary:"Decoupled press-to-talk interactable implementing IDialogueInteractable. Call Interact() from any raycast, prompt, or UI button with prerequisite gate, locked callback, and outcomes.", fields:[["dialogueGraph","DialogueGraph","null","Graph played when interacted."],["isOneShot","bool","true","Prevents re-talking after completion (persisted)."],["customPrompt / lockedMessage","string","\"Talk\" / \"\"","Prompt text and feedback message when gated."],["gate / outcome","DialogueGate / Outcome","new()","Prerequisite checks and completion outcome."],["onLocked / onDialogueStarted / onDialogueEnded","UnityEvent","new()","Lifecycle callbacks."]], api:["GetInteractionPrompt()","CanInteract(out string)","Interact()"] },
+    { id:"dialogue-zone-trigger", name:"DialogueZoneTrigger", group:"Triggers & Events", kind:"MonoBehaviour", badges:["MonoBehaviour","Save"], menu:"Narrative Dialogue/Triggers/Dialogue Zone Trigger", source:"Runtime/Triggers/DialogueZoneTrigger.cs", summary:"3D trigger collider starting a DialogueGraph on player enter with optional gate, enter/exit outcomes, one-shot tracking, and lifecycle UnityEvents.", fields:[["dialogueGraph","DialogueGraph","null","Graph started when player enters trigger."],["isOneShot","bool","true","Persists fired state across saves."],["gate","DialogueGate","new()","Condition gate & optional cooldown."],["onEnterOutcome / onExitOutcome","DialogueOutcome","new()","Effects & events applied on enter/exit."],["onTriggerEnter / onTriggerExit / onDialogueStarted / onDialogueEnded","UnityEvent","new()","Lifecycle callbacks."]], api:[] },
+
+    { id:"dialogue-ui-view", name:"DialogueUIView", group:"UI & Input", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/UI/Dialogue UI View", source:"Runtime/UI/DialogueUIView.cs", summary:"Holds Canvas UI references for the dialogue root panel, DialogueTypewriter, speaker name text, optional portrait Image, filled choice timer bar, and choice Button[] array.", fields:[["rootPanel","GameObject","this","Root panel toggled when dialogue opens/closes."],["typewriter","DialogueTypewriter","null","Typewriter displaying the active line."],["speakerNameText","TMP_Text","null","Label displaying resolved speaker name."],["speakerPortraitImage","Image","null","Optional portrait hidden when null."],["choiceTimerBar","Image","null","Optional filled Image counting down timed choices."],["optionButtons","Button[]","empty","Choice buttons bound in order."]], api:["Initialize()","SetVisible(bool)","SetSpeakerPortrait(Sprite)","HideAllOptions()","ConfigureOptionButton(int, string, UnityAction)","SetTimerBarVisible(bool)","SetTimerBarFill(float)"] },
+    { id:"dialogue-typewriter", name:"DialogueTypewriter", group:"UI & Input", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/UI/Dialogue Typewriter", source:"Runtime/UI/DialogueTypewriter.cs", summary:"TMP rich-text-safe typewriter reveal using maxVisibleCharacters and ForceMeshUpdate, with pause handling, blip/voice audio, and optional skip key.", fields:[["typingSpeed","float","0.045","Seconds per visible character (0 = instant)."],["nextLineDelay","float","2.0","Default delay after line completes."],["textComponent / bgComponent","TMP_Text","null","Primary text and optional marked backdrop text."],["canSkip / fallbackSkipKey","bool / KeyCode","true / Space","Legacy skip key support."],["talkingBlipSound / voiceLineSource","AudioSource","null","Optional local AudioSource overrides."]], api:["ShowText(...)","Skip()","StopEffect()","SetInstantPreview(string, int)","StopBlipSound()","StopVoiceLine()","PlayVoiceLineOnly(AudioClip)"] },
+    { id:"dialogue-choice-hover-effect", name:"DialogueChoiceHoverEffect", group:"UI & Input", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/UI/Dialogue Choice Hover", source:"Runtime/UI/DialogueChoiceHoverEffect.cs", summary:"Pointer hover helper adding optional brackets (< >), color tint, and scale highlight feedback to dialogue choice buttons.", fields:[["tmpText","TextMeshProUGUI","null","Target label on the choice button."],["useHoverBrackets / hoverPrefix / hoverSuffix","bool / string","true / < / >","Wraps text with brackets while hovered."],["changeColorOnHover / hoverColor","bool / Color","false / amber","Optional text tint on hover."],["changeSizeOnHover / hoverScaleMultiplier","bool / float","false / 1.08","Optional scale bump on hover."]], api:["SetChoiceText(string)","OnPointerEnter(...)","OnPointerExit(...)"] },
+    { id:"dialogue-name-input", name:"DialogueNameInput", group:"UI & Input", kind:"MonoBehaviour", badges:["MonoBehaviour"], menu:"Narrative Dialogue/UI/Speaker Name Input", source:"Runtime/UI/DialogueNameInput.cs", summary:"Connects a TMP_InputField to dynamic speaker naming and an optional string variable with trimming, character-length clamping, and fallback name support.", fields:[["inputField / confirmButton","TMP_InputField / Button","auto / null","UI controls driving name submission."],["speakerId","string","\"player\"","Speaker ID updated via DialogueSystem.SetSpeakerName."],["variableKey","string","\"playerName\"","Optional string variable updated for {playerName} tags."],["fallbackName","string","\"Player\"","Applied when input is blank/whitespace."],["maxCharacterLength / applyOnEndEdit","int / bool","24 / false","Clamps length and optionally applies on end edit."],["onNameApplied","UnityEvent<string>","new()","Invoked with the final sanitized name."]], api:["SyncInputFieldFromState()","ApplyFromInputField()","ApplyName(string)"] },
+    { id:"dialogue-input-skip-bridge", name:"DialogueInputSkipBridge", group:"UI & Input", kind:"MonoBehaviour", badges:["MonoBehaviour","Optional InputSystem"], menu:"Narrative Dialogue/UI/Dialogue Input Skip Bridge", source:"Runtime/InputSystem/DialogueInputSkipBridge.cs", summary:"Optional Unity Input System bridge skipping DialogueTypewriter lines via an InputActionReference. Compiled only when com.unity.inputsystem is installed (NDS_INPUT_SYSTEM).", fields:[["skipAction","InputActionReference","null","Input System action triggering Skip()."],["typewriter","DialogueTypewriter","auto","Target typewriter (auto-resolved on this GameObject)."]], api:[] }
+  ];
+
+  const CHAPTER_INDEX = [
+    { id:"ch-quickstart", title:"1. Overview & Quick Start", group:"Handbook", summary:"Unity 6000.0+ Built-in/URP/HDRP, Onboarding wizard, 5-minute first branching conversation" },
+    { id:"ch-architecture", title:"2. How It Works: Core & Saves", group:"Handbook", summary:"DialogueBootstrap [-1000], DialogueState, dynamic tags, atomic .bak JSON saves, IDialogueSaveSection" },
+    { id:"ch-dialogue", title:"3. Walkthrough: Dialogue Studio", group:"Handbook", summary:"Sidebar & Inline modes, Event Pool dropdowns, Insert Tag menu, Undo/Redo, timed choices, FIFO queue" },
+    { id:"ch-speakers-camera", title:"4. Speakers, Camera & Audio", group:"Handbook", summary:"DialogueSpeakerProfile, head look-at, SnapTurn FOV punch, control locks, DialogueAudioPlayer" },
+    { id:"ch-triggers-events", title:"5. Triggers, Events & Objects", group:"Handbook", summary:"DialogueTalkInteractable, DialogueZoneTrigger, DialogueEventListener, chaining depth guard" },
+    { id:"ch-ui-input", title:"6. UI View, Typewriter & Input", group:"Handbook", summary:"DialogueUIView, TMP rich-text-safe maxVisibleCharacters, hover effects, NameInput, InputSystem bridge" },
+    { id:"ch-tools-api", title:"7. Editor Tools & C# Recipes", group:"Handbook", summary:"Validator, Live State Viewer, Prefab generator, custom player controller & save API code" },
+    { id:"ch-demo-faq", title:"8. Sample Scene & FAQ", group:"Handbook", summary:"Controls, pipeline material sync, TMP Essentials, deleting Demo/, Domain Reload disabled" }
+  ];
+
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  // Build Reference Index & Cards
+  const refIndex = document.getElementById('refIndex');
+  const refCards = document.getElementById('refCards');
+  const groups = ["Core","Dialogue","Speakers","Camera & Audio","Triggers & Events","UI & Input"];
+
+  refIndex.innerHTML = COMPONENTS.map(c => `<a class="ref-idx-pill" href="#${c.id}">${esc(c.name)}</a>`).join('');
+
+  refCards.innerHTML = groups.map(g => {
+    const items = COMPONENTS.filter(c => c.group === g);
+    const cardsHtml = items.map(c => {
+      const badges = c.badges.map(b => {
+        const cls = b === 'Core' ? 'badge badge-core' : (b === 'Save' ? 'badge badge-save' : (b.startsWith('Order') ? 'badge badge-order' : 'badge'));
+        return `<span class="${cls}">${esc(b)}</span>`;
+      }).join('');
+      const fieldRows = c.fields.map(f => `<tr><td><code>${esc(f[0])}</code></td><td><code>${esc(f[1])}</code></td><td><code>${esc(f[2])}</code></td><td>${esc(f[3])}</td></tr>`).join('');
+      const apiHtml = c.api.length ? `<div class="comp-api"><div class="comp-api-lbl">Public API</div><ul class="api-list">${c.api.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : '';
+      return `<article class="comp-card" id="${c.id}">
+        <div class="comp-head">
+          <div class="comp-title-row"><h3>${esc(c.name)}</h3><a class="permalink" href="#${c.id}" aria-label="Permalink">#</a></div>
+          <div class="comp-badges">${badges}</div>
+        </div>
+        <p class="comp-summary">${esc(c.summary)}</p>
+        <div class="comp-meta"><strong>Menu:</strong> <code>${esc(c.menu)}</code> &nbsp;&bull;&nbsp; <strong>Source:</strong> <code>${esc(c.source)}</code></div>
+        <details class="field-drawer">
+          <summary>Fields (${c.fields.length})${c.api.length ? ' &amp; Public API (' + c.api.length + ')' : ''}</summary>
+          <div class="drawer-body">
+            <div class="table-wrap"><table class="comp-table"><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Purpose</th></tr></thead><tbody>${fieldRows}</tbody></table></div>
+            ${apiHtml}
+          </div>
+        </details>
+      </article>`;
+    }).join('');
+    return `<div class="ref-group-heading"><h3>${esc(g)}</h3><span class="grp-count">${items.length}</span></div>${cardsHtml}`;
+  }).join('');
+
+  // Theme toggle
+  const htmlEl = document.documentElement;
+  const savedTheme = localStorage.getItem('nds-docs-theme');
+  if (savedTheme) htmlEl.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    htmlEl.setAttribute('data-theme', next);
+    localStorage.setItem('nds-docs-theme', next);
+  });
+
+  // Mobile menu & sidebar collapse/filter
+  document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('mobile-open'));
+  document.querySelectorAll('.nav-group-title').forEach(t => t.addEventListener('click', () => t.parentElement.classList.toggle('collapsed')));
+  document.getElementById('sideFilter').addEventListener('input', function(){
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.sidebar .nav-group').forEach(grp => {
+      let shown = 0;
+      grp.querySelectorAll('.nav-link').forEach(a => {
+        const hit = !q || a.textContent.toLowerCase().includes(q) || a.getAttribute('href').toLowerCase().includes(q);
+        a.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      grp.style.display = shown > 0 ? '' : 'none';
+      if (q && shown > 0) grp.classList.remove('collapsed');
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('pre').forEach(pre => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      try { await navigator.clipboard.writeText(code ? code.innerText : pre.innerText); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 1200); }
+      catch (e) { btn.textContent = 'Error'; }
+    });
+    pre.appendChild(btn);
+  });
+
+  // Ctrl+K Search
+  const INDEX = CHAPTER_INDEX.concat(COMPONENTS.map(c => ({
+    id: c.id, title: c.name, group: c.group, summary: c.summary,
+    keywords: c.fields.map(f => f[0] + ' ' + f[3]).join(' ') + ' ' + c.api.join(' ')
+  })));
+  const backdrop = document.getElementById('searchModal');
+  const input = document.getElementById('searchInput');
+  const resultsEl = document.getElementById('searchResults');
+  let activeIdx = 0; let currentHits = [];
+
+  function openSearch(){ backdrop.classList.add('open'); input.value = ''; renderResults(''); setTimeout(() => input.focus(), 10); }
+  function closeSearch(){ backdrop.classList.remove('open'); }
+  function renderResults(raw){
+    const q = raw.trim().toLowerCase();
+    const hits = [];
+    for (let i = 0; i < INDEX.length; i++){
+      const it = INDEX[i];
+      if (!q){ hits.push(it); continue; }
+      const hay = (it.title + ' ' + it.id + ' ' + it.group + ' ' + it.summary + ' ' + (it.keywords||'')).toLowerCase();
+      if (hay.includes(q)){
+        const score = it.title.toLowerCase().startsWith(q) ? 0 : (it.title.toLowerCase().includes(q) ? 1 : 2);
+        hits.push({ it, score });
+      }
+    }
+    currentHits = q ? hits.sort((a,b) => a.score - b.score || a.it.title.localeCompare(b.it.title)).map(x => x.it) : hits;
+    activeIdx = 0;
+    if (!currentHits.length){ resultsEl.innerHTML = '<div class="sr-empty">No matching guides, components, fields, or APIs.</div>'; return; }
+    resultsEl.innerHTML = currentHits.map((it, idx) =>
+      `<a class="sr-item${idx===0?' active':''}" href="#${it.id}" data-idx="${idx}"><div class="sr-top"><span class="sr-title">${esc(it.title)}</span><span class="sr-meta">${esc(it.group)}</span></div><div class="sr-sum">${esc(it.summary.slice(0,140))}</div></a>`
+    ).join('');
+    resultsEl.querySelectorAll('.sr-item').forEach(a => a.addEventListener('click', closeSearch));
+  }
+  document.getElementById('searchOpen').addEventListener('click', openSearch);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeSearch(); });
+  input.addEventListener('input', () => renderResults(input.value));
+  input.addEventListener('keydown', e => {
+    const items = resultsEl.querySelectorAll('.sr-item');
+    if (e.key === 'ArrowDown' && items.length){ e.preventDefault(); items[activeIdx].classList.remove('active'); activeIdx = (activeIdx + 1) % items.length; items[activeIdx].classList.add('active'); items[activeIdx].scrollIntoView({ block:'nearest' }); }
+    else if (e.key === 'ArrowUp' && items.length){ e.preventDefault(); items[activeIdx].classList.remove('active'); activeIdx = (activeIdx - 1 + items.length) % items.length; items[activeIdx].classList.add('active'); items[activeIdx].scrollIntoView({ block:'nearest' }); }
+    else if (e.key === 'Enter' && items[activeIdx]){ e.preventDefault(); items[activeIdx].click(); location.hash = items[activeIdx].getAttribute('href'); }
+    else if (e.key === 'Escape') closeSearch();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openSearch(); }
+    else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); openSearch(); }
+    else if (e.key === 'Escape') closeSearch();
+  });
+
+  function highlightHash(){
+    const id = location.hash ? location.hash.slice(1) : '';
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    document.querySelectorAll('.flash-target').forEach(x => x.classList.remove('flash-target'));
+    el.classList.add('flash-target');
+    el.scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(() => el.classList.remove('flash-target'), 2400);
+    document.querySelectorAll('.sidebar .nav-link').forEach(a => {
+      const match = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', match);
+      if (match){ const grp = a.closest('.nav-group'); if (grp) grp.classList.remove('collapsed'); }
+    });
+  }
+  window.addEventListener('hashchange', highlightHash);
+  window.addEventListener('DOMContentLoaded', highlightHash);
+})();</script>
+</body>
+</html>
