@@ -761,10 +761,13 @@ DialogueSystem.NewGame();</code></pre>
   });
 
   function highlightHash(){
-    const id = location.hash ? location.hash.slice(1) : '';
+    const paramId = new URLSearchParams(location.search).get('doc');
+    const id = paramId || (location.hash ? location.hash.slice(1) : '');
     if (!id) return;
     const el = document.getElementById(id);
     if (!el) return;
+    const drawer = el.querySelector('details.field-drawer');
+    if (drawer) drawer.open = true;
     document.querySelectorAll('.flash-target').forEach(x => x.classList.remove('flash-target'));
     el.classList.add('flash-target');
     el.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -774,6 +777,9 @@ DialogueSystem.NewGame();</code></pre>
       a.classList.toggle('active', match);
       if (match){ const grp = a.closest('.nav-group'); if (grp) grp.classList.remove('collapsed'); }
     });
+    if (paramId){
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
   }
   window.addEventListener('hashchange', highlightHash);
   window.addEventListener('DOMContentLoaded', highlightHash);

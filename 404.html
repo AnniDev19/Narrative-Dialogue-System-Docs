@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting — Narrative Dialogue System Docs</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", -apple-system, sans-serif; background: #0f1115; color: #e6e9ef; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+    a { color: #38c98a; }
+    p { color: #98a2b3; font-size: 0.95rem; }
+  </style>
+  <script>
+    (function () {
+      var base = "https://annidev19.github.io/Narrative-Dialogue-System-Docs/";
+      var raw = decodeURIComponent(window.location.pathname || "");
+      raw = raw.replace(/^\/Narrative-Dialogue-System-Docs\/?/i, "").replace(/\.html$/i, "").replace(/^[#/]+/, "").replace(/\/+$/, "");
+      if (raw && raw.indexOf("index") !== 0) {
+        window.location.replace(base + "?doc=" + encodeURIComponent(raw));
+      } else {
+        window.location.replace(base + window.location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div>
+    <h2>Opening Narrative Dialogue System Docs…</h2>
+    <p>If you are not redirected automatically, <a href="https://annidev19.github.io/Narrative-Dialogue-System-Docs/">click here</a>.</p>
+  </div>
+</body>
+</html>
