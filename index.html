@@ -480,7 +480,8 @@ h3 { font-size: 1.02em; margin: 0; }
           <li><strong><code>Tools › Narrative Dialogue › Dialogue Studio</code></strong> — Visual graph editor with Graph / Sidebar / Inline modes, Event Pool dropdowns, tag insertion, and Undo/Redo.</li>
           <li><strong><code>Tools › Narrative Dialogue › Validator</code></strong> — Full project &amp; scene scan catching broken links, duplicate Start/End nodes, undeclared variables, unknown speakers, and unwired components.</li>
           <li><strong><code>Tools › Narrative Dialogue › Live State Viewer</code></strong> — Inspect and edit variables, speaker overrides, session events, and seen keys during Play Mode.</li>
-          <li><strong><code>Tools › Narrative Dialogue › Maintenance › Generate Default Prefabs</code></strong> — Creates <code>DialogueSystemRig</code>, <code>DialogueCanvas</code>, <code>DialogueTalkInteractable</code>, and <code>DialogueZoneTrigger</code> under <code>Assets/NarrativeDialogueSystem/Prefabs/</code>.</li>
+          <li><strong><code>Tools › Narrative Dialogue › Maintenance › Clean Up Orphan Nodes &amp; Rename Assets</code></strong> — Removes unreferenced <code>DialogueNodeAsset</code> files and tidies asset names.</li>
+          <li><strong>Ready-to-Use Prefabs</strong> — Drag <code>DialogueSystemRig</code>, <code>DialogueCanvas</code>, <code>DialogueTalkInteractable</code>, and <code>DialogueZoneTrigger</code> directly from <code>Assets/NarrativeDialogueSystem/Prefabs/</code>.</li>
         </ul>
 
         <h2>Connecting a Custom Player Controller</h2>
@@ -547,7 +548,7 @@ DialogueSystem.NewGame();</code></pre>
       <section class="doc-chapter" id="ch-demo-faq">
         <div class="chapter-kicker">Chapter 08</div>
         <h1>Sample Scene &amp; Troubleshooting FAQ</h1>
-        <p class="lead">Open <code>Assets/NarrativeDialogueSystem/Demo/Scenes/DialogueSampleScene.unity</code> (or run <code>Tools › Narrative Dialogue › Samples › Create &amp; Open Sample Scene</code>) to explore every feature in a playable sandbox.</p>
+        <p class="lead">Open <code>Assets/NarrativeDialogueSystem/Demo/Scenes/DialogueSampleScene.unity</code> (or run <code>Tools › Narrative Dialogue › Samples › Open Sample Scene</code>) to explore every feature in a playable sandbox.</p>
 
         <div class="table-wrap">
           <table>
@@ -632,7 +633,7 @@ DialogueSystem.NewGame();</code></pre>
     { id:"ch-speakers-camera", title:"4. Speakers, Camera & Audio", group:"Handbook", summary:"DialogueSpeakerProfile, head look-at, SnapTurn FOV punch, control locks, DialogueAudioPlayer" },
     { id:"ch-triggers-events", title:"5. Triggers, Events & Objects", group:"Handbook", summary:"DialogueTalkInteractable, DialogueZoneTrigger, DialogueEventListener, chaining depth guard" },
     { id:"ch-ui-input", title:"6. UI View, Typewriter & Input", group:"Handbook", summary:"DialogueUIView, TMP rich-text-safe maxVisibleCharacters, hover effects, NameInput, InputSystem bridge" },
-    { id:"ch-tools-api", title:"7. Editor Tools & C# Recipes", group:"Handbook", summary:"Validator, Live State Viewer, Prefab generator, custom player controller & save API code" },
+    { id:"ch-tools-api", title:"7. Editor Tools & C# Recipes", group:"Handbook", summary:"Validator, Live State Viewer, drag-and-drop Prefabs, custom player controller & save API code" },
     { id:"ch-demo-faq", title:"8. Sample Scene & FAQ", group:"Handbook", summary:"Controls, pipeline material sync, TMP Essentials, deleting Demo/, Domain Reload disabled" }
   ];
 
